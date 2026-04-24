@@ -2972,7 +2972,17 @@ public sealed unsafe partial class SOSDacImpl
                             methodTableName.Append(fallbackName);
                         }
                     }
-                    OutputBufferHelpers.CopyStringToBuffer(mtName, count, pNeeded, methodTableName.ToString());
+
+                    if (methodTableName.Length == 0)
+                    {
+                        System.Console.Error.WriteLine($"CDAC_EMPTY_NAME GetMethodTableName MT=0x{(ulong)mt:X} count={count} — TypeNameBuilder produced empty string, returning E_OUTOFMEMORY");
+                        System.Console.Error.Flush();
+                        hr = HResults.E_OUTOFMEMORY;
+                    }
+                    else
+                    {
+                        OutputBufferHelpers.CopyStringToBuffer(mtName, count, pNeeded, methodTableName.ToString());
+                    }
                 }
             }
 
